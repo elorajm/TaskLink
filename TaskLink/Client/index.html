@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskLink Client</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Compiled TypeScript -->
+    <script defer src="./dist/main.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Top bar -->
+        <header class="top-bar">
+            <div>
+                <h1>TaskLink</h1>
+                <p class="subtitle">Tiny REST client for your task API</p>
+            </div>
+            <button id="themeToggle" class="btn btn-ghost" type="button">
+                🌙 Dark mode
+            </button>
+        </header>
+
+        <!-- Status Section -->
+        <section id="status-section" class="card">
+            <div class="card-header">
+                <h2>Server Status</h2>
+                <button id="checkStatusBtn" class="btn btn-primary" type="button">
+                    Refresh Status
+                </button>
+            </div>
+
+            <div id="statusOutput" class="status-output">
+                <div class="status-line">
+                    <span class="status-dot status-dot--unknown"></span>
+                    <span class="status-message">Status: Unknown (click “Refresh Status”)</span>
+                </div>
+                <div class="status-stats">
+                    <span class="badge" id="statusTasks">Tasks: 0</span>
+                    <span class="badge badge-green" id="statusCompleted">Completed: 0</span>
+                    <span class="badge badge-muted" id="statusUptime">Uptime: 0s</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Todo List Section -->
+        <section id="todo-section" class="card">
+            <div class="card-header">
+                <h2>Your Todo List</h2>
+            </div>
+
+            <!-- Add Task Form -->
+            <form id="taskForm" class="task-form">
+                <input
+                    id="taskText"
+                    type="text"
+                    placeholder="What do you need to do?"
+                    required
+                />
+                <button type="submit" class="btn btn-primary">
+                    Add Task
+                </button>
+            </form>
+
+            <!-- Controls: filter + sort -->
+            <div class="controls-row">
+                <div class="control-group">
+                    <label for="filterSelect">Filter:</label>
+                    <select id="filterSelect">
+                        <option value="all">All tasks</option>
+                        <option value="active">Active only</option>
+                        <option value="completed">Completed only</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="sortSelect">Sort by:</label>
+                    <select id="sortSelect">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="az">Title A → Z</option>
+                        <option value="za">Title Z → A</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Task list -->
+            <ul id="taskList" class="task-list"></ul>
+
+            <!-- Empty state -->
+            <p id="emptyState" class="empty-state">
+                No tasks to show. Add something above to get started ✨
+            </p>
+        </section>
+    </div>
+</body>
+</html>
